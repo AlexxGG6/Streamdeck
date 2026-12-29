@@ -59,10 +59,17 @@ public sealed partial class WidgetForm : Form
             var caption = new Label { Text = o.Label, AutoSize = false, BackColor = Color.Transparent, ForeColor = Theme.Muted, Location = new Point(16, y), Size = new Size(200, 20) };
             var current = widget.Options != null && widget.Options.TryGetValue(o.Key, out var v) ? v : o.Default;
             Control input;
-            if (o.Choices is { Length: > 0 })
+            var choices = o.LiveChoices?.Invoke() ?? o.Choices;
+            if (choices is { Length: > 0 })
             {
                 var box = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Size = new Size(200, 28) };
-                box.Items.AddRange(o.Choices.ToArray<object>());
+                box.Items.AddRange(choices.ToArray<object>());
+                if (o.LiveChoices != null)
+                {
+                    box.Size = new Size(328, 28);
+                    if (current.Length == 0) current = WidgetRegistry.DefaultDevice;
+                    else if (!box.Items.Contains(current)) box.Items.Add(current); // unplugged device: keep the choice
+                }
                 box.SelectedItem = current;
                 if (box.SelectedIndex < 0) box.SelectedItem = o.Default;
                 input = box;
@@ -92,7 +99,9 @@ public sealed partial class WidgetForm : Form
     {
         if (_colorChosen) ColorHex = Theme.ToHex(_color);
         if (_optionInputs.Count > 0)
-            Options = _optionInputs.ToDictionary(p => p.Option.Key, p => p.Input is ComboBox c ? c.Text : p.Input.Text.Trim());
+            Options = _optionInputs.ToDictionary(p => p.Option.Key, p => p.Input is ComboBox c
+                ? (c.Text == WidgetRegistry.DefaultDevice ? "" : c.Text)
+                : p.Input.Text.Trim());
         DialogResult = DialogResult.OK;
     }
 

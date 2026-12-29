@@ -1,7 +1,7 @@
 namespace DockBuddy.Server;
 
 /// <summary>A setting a widget offers in the PC layout editor. Shown as a text box, or a drop-down when Choices is set.</summary>
-public record WidgetOption(string Key, string Label, string Default, string[]? Choices = null);
+public record WidgetOption(string Key, string Label, string Default, string[]? Choices = null, Func<string[]>? LiveChoices = null);
 
 /// <summary>
 /// Describes one kind of built-in phone widget: its name in the editor, where it sits by default, and
@@ -33,6 +33,27 @@ public record WidgetDef(
 /// </summary>
 public static class WidgetRegistry
 {
+    /// <summary>Shown in the editor for "whatever Windows is using"; stored as an empty value.</summary>
+    public const string DefaultDevice = "(Predeterminada de Windows)";
+
+    private static string[] DeviceChoices()
+    {
+        var names = new List<string> { DefaultDevice };
+        if (OperatingSystem.IsWindows())
+            try { names.AddRange(new Audio.WindowsAudioOutputs().Devices()); }
+            catch (Exception ex) { Console.Error.WriteLine(ex); }
+        return names.ToArray();
+    }
+
+    // One tile per playback device (phone side: OutputWidget.java). Several kinds, because a page holds one tile of each kind.
+    private static WidgetDef Output(int n, int col, int row, string color) => new(
+        "output" + n, "Salida de audio " + n, col, row, W: 3, H: 2, DefaultColor: color, DefaultVisible: false,
+        ColorLabel: "Color de la salida", Options: new[]
+        {
+            new WidgetOption("device", "Salida", "", LiveChoices: DeviceChoices),
+            new WidgetOption("title", "T\u00edtulo (vac\u00edo = autom\u00e1tico)", ""),
+        });
+
     private static readonly List<WidgetDef> Defs = new()
     {
         new("volume", "Volumen", Col: 0, Row: 0, H: 2, DefaultColor: "#1E88E5", ColorLabel: "Color del control"),
@@ -57,6 +78,13 @@ public static class WidgetRegistry
             new WidgetOption("format", "Horas", "24h", new[] { "24h", "12h" }),
             new WidgetOption("seconds", "Segundos", "off", new[] { "off", "on" }),
         }),
+
+        Output(1, 0, 0, "#22D3EE"),
+        Output(2, 3, 0, "#A78BFA"),
+        Output(3, 0, 2, "#F472B6"),
+        Output(4, 3, 2, "#4ADE80"),
+        Output(5, 0, 0, "#FBBF24"),
+        Output(6, 3, 0, "#F87171"),
     };
 
     public static IReadOnlyList<WidgetDef> All => Defs;

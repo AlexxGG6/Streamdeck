@@ -486,7 +486,9 @@ internal sealed class CellControl : Control
             using var edge = new Pen(Color.FromArgb(120, 255, 255, 255)) { DashStyle = DashStyle.Dash };
             g.DrawPath(edge, path);
             using var wf = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            g.DrawString(DeckLayout.Title(Widget.Kind), wf, Brushes.White, new Rectangle(4, Height / 2 - 18, Width - 8, 24), center);
+            var caption = Widget.Options != null && Widget.Options.TryGetValue("device", out var device) && device.Length > 0
+                ? device : DeckLayout.Title(Widget.Kind);
+            g.DrawString(caption, wf, Brushes.White, new Rectangle(4, Height / 2 - 18, Width - 8, 24), center);
             using var ws = new Font("Segoe UI", 8F);
             g.DrawString($"widget {Widget.W}×{Widget.H}", ws, Brushes.Silver, new Rectangle(4, Height / 2 + 4, Width - 8, 18), center);
             return;

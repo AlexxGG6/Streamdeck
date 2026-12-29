@@ -30,6 +30,7 @@ IMediaController media = dev ? new FakeMediaController()
     : new NullMediaController();
 IVolumeControl micControl = dev ? new FakeVolumeControl() : new WindowsVolumeControl(microphone: true);
 IAppMixer mixer = dev ? new FakeAppMixer() : new WindowsAppMixer();
+IAudioOutputs outputs = dev ? new FakeAudioOutputs() : new WindowsAudioOutputs();
 var runner = new ActionRunner(volume, micControl, media, dev);
 var monitor = new SystemMonitor(cfg.Name);
 
@@ -151,6 +152,27 @@ app.MapPost("/api/mixer", (MixerRequest req) =>
         catch { /* the log is optional */ }
         return Results.Json(new { error = ex.GetType().Name + ": " + ex.Message }, statusCode: 500);
     }
+});
+
+// One playback device: its master volume and the programs playing on it.
+app.MapGet("/api/output", (string? device) =>
+{
+    try
+    {
+        var state = outputs.Read(device ?? "");
+        return state == null ? Results.NotFound(new { error = "Salida desconectada" }) : Results.Json(state, ConfigStore.Json);
+    }
+    catch (Exception ex) { return Results.Json(new { error = ex.Message }, statusCode: 500); }
+});
+app.MapPost("/api/output", (OutputRequest req) =>
+{
+    try
+    {
+        return outputs.Set(req.Device ?? "", req.Id ?? "", req.Level, req.Mute)
+            ? Results.Json(outputs.Read(req.Device ?? ""), ConfigStore.Json)
+            : Results.NotFound(new { error = "No se encontró la salida o el programa" });
+    }
+    catch (Exception ex) { return Results.Json(new { error = ex.Message }, statusCode: 500); }
 });
 
 // UDP discovery: reply to "DOCKBUDDY_DISCOVER" with the server's name and port.
