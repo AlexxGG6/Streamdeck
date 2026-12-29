@@ -87,7 +87,7 @@ public sealed partial class LayoutForm : Form
         cboApp.Text = typed;
     }
 
-    /// <summary>A program was chosen from the list: store its process name, not the "Name  (process)" text.</summary>
+    /// <summary>A program was chosen from the list: store its process name, not the "Nombre  (proceso)" text.</summary>
     private void AppPicked()
     {
         var picked = cboApp.SelectedItem;
@@ -189,12 +189,12 @@ public sealed partial class LayoutForm : Form
         var hidden = Page.Widgets.Where(w => !w.Visible).ToList();
         if (hidden.Count == 0) { AddAt(cell.Index); return; }
         var menu = new ContextMenuStrip();
-        menu.Items.Add("Add button…", null, (_, _) => AddAt(cell.Index));
+        menu.Items.Add("Añadir botón…", null, (_, _) => AddAt(cell.Index));
         menu.Items.Add(new ToolStripSeparator());
         foreach (var w in hidden)
         {
             var target = w;
-            menu.Items.Add("Add " + DeckLayout.Title(target.Kind), null, (_, _) => PlaceWidget(target, cell.Index));
+            menu.Items.Add("Añadir " + DeckLayout.Title(target.Kind), null, (_, _) => PlaceWidget(target, cell.Index));
         }
         menu.Closed += (_, _) => BeginInvoke(menu.Dispose);
         menu.Show(Cursor.Position);
@@ -213,7 +213,7 @@ public sealed partial class LayoutForm : Form
         {
             _deck = backup;
             Redraw();
-            MessageBox.Show(this, "That does not fit: widgets can't overlap each other, and every button needs a free cell on this page.",
+            MessageBox.Show(this, "No cabe: los widgets no pueden solaparse y cada botón necesita una celda libre.",
                 "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return false;
         }
@@ -366,7 +366,7 @@ public sealed partial class LayoutForm : Form
     // ---- pages ----
     private void AddPage()
     {
-        var name = Prompt.Ask(this, "New page", "");
+        var name = Prompt.Ask(this, "Nueva página", "");
         if (name == null) return;
         _deck.Pages.Add(DeckLayout.NewPage(name));
         _page = _deck.Pages.Count - 1;
@@ -379,33 +379,33 @@ public sealed partial class LayoutForm : Form
     {
         using var dlg = new SaveFileDialog
         {
-            Title = "Export page",
+            Title = "Exportar página",
             Filter = "DockBuddy page (*.dbpage.json)|*.dbpage.json|JSON (*.json)|*.json",
             FileName = SafeFileName(Page.Name) + ".dbpage.json",
             OverwritePrompt = true
         };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         try { File.WriteAllText(dlg.FileName, Pages.PageFile.Export(Page, _store)); }
-        catch (Exception ex) { MessageBox.Show(this, "Could not save the file: " + ex.Message, "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+        catch (Exception ex) { MessageBox.Show(this, "No se pudo guardar el archivo: " + ex.Message, "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
     }
 
     /// <summary>Adds a page from a file someone shared (or one exported earlier). It never replaces an existing page.</summary>
     private void ImportPage()
     {
-        using var dlg = new OpenFileDialog { Title = "Import page", Filter = "DockBuddy page (*.json)|*.json|All files|*.*" };
+        using var dlg = new OpenFileDialog { Title = "Importar página", Filter = "DockBuddy page (*.json)|*.json|All files|*.*" };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
         DeckPage page;
         try { page = Pages.PageFile.Import(File.ReadAllText(dlg.FileName), _store); }
         catch (Exception ex) when (ex is FormatException or IOException)
         {
-            MessageBox.Show(this, ex.Message, "Import page", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(this, ex.Message, "Importar página", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         var risks = Pages.PageFile.Risks(page);
-        var question = $"Import the page \"{page.Name}\" with {page.Buttons.Count} buttons?";
+        var question = $"¿Importar la página \"{page.Name}\" con {page.Buttons.Count} botones?";
         if (risks.Count > 0)
             question += "\n\nOf these, " + string.Join("; ", risks) + " on this PC when tapped. Only import pages from people you trust.";
-        if (MessageBox.Show(this, question, "Import page", MessageBoxButtons.YesNo,
+        if (MessageBox.Show(this, question, "Importar página", MessageBoxButtons.YesNo,
                 risks.Count > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Question) != DialogResult.Yes)
         {
             foreach (var b in page.Buttons) IconStore.DeleteAll(_store, b); // drop the icons just copied
@@ -429,7 +429,7 @@ public sealed partial class LayoutForm : Form
 
     private void RenamePage()
     {
-        var name = Prompt.Ask(this, "Rename page", Page.Name);
+        var name = Prompt.Ask(this, "Renombrar página", Page.Name);
         if (name == null) return;
         Page.Name = name;
         ReloadPages();
@@ -439,7 +439,7 @@ public sealed partial class LayoutForm : Form
     private void DeletePage()
     {
         if (_deck.Pages.Count < 2) return;
-        var ok = MessageBox.Show(this, $"Delete page \"{Page.Name}\" and its buttons?", "DockBuddy",
+        var ok = MessageBox.Show(this, $"¿Eliminar la página \"{Page.Name}\" y sus botones?", "DockBuddy",
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
         if (ok != DialogResult.Yes) return;
         foreach (var b in Page.Buttons) IconStore.DeleteAll(_store, b);

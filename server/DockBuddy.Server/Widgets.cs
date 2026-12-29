@@ -12,7 +12,7 @@ public record WidgetOption(string Key, string Label, string Default, string[]? C
 /// <param name="Title">Name shown in the PC editor.</param>
 /// <param name="Col">Default position (cell column, 0-6), row (0-3) and size in cells.</param>
 /// <param name="DefaultColor">#RRGGBB, or null if the widget has no color setting.</param>
-/// <param name="ColorLabel">What the color is called in the editor (e.g. "Fader color").</param>
+/// <param name="ColorLabel">What the color is called in the editor (e.g. "Color del control").</param>
 /// <param name="DefaultVisible">False = it starts removed from the screen; add it from a free cell in the editor.</param>
 /// <param name="Options">Extra settings shown when the widget is clicked in the editor.</param>
 public record WidgetDef(
@@ -35,27 +35,27 @@ public static class WidgetRegistry
 {
     private static readonly List<WidgetDef> Defs = new()
     {
-        new("volume", "Volume slider", Col: 0, Row: 0, H: 2, DefaultColor: "#1E88E5", ColorLabel: "Fader color"),
-        new("mute", "Mute", Col: 0, Row: 2, DefaultColor: "#37474F"),
-        new("menu", "Settings", Col: 0, Row: 3, DefaultColor: "#263238"),
-        new("stats", "System monitor", Col: 6, Row: 0, H: 2, DefaultColor: "#1B2630", ColorLabel: "Background color"),
-        new("mascot", "Mascot", Col: 6, Row: 2, DefaultColor: "#26A69A"),
-        new("page", "Profile (page switch)", Col: 6, Row: 3, DefaultColor: "#37474F"),
+        new("volume", "Volumen", Col: 0, Row: 0, H: 2, DefaultColor: "#1E88E5", ColorLabel: "Color del control"),
+        new("mute", "Silenciar", Col: 0, Row: 2, DefaultColor: "#37474F"),
+        new("menu", "Ajustes", Col: 0, Row: 3, DefaultColor: "#263238"),
+        new("stats", "Monitor del sistema", Col: 6, Row: 0, H: 2, DefaultColor: "#1B2630", ColorLabel: "Color de fondo"),
+        new("mascot", "Mascota", Col: 6, Row: 2, DefaultColor: "#26A69A"),
+        new("page", "Cambio de página", Col: 6, Row: 3, DefaultColor: "#37474F"),
 
         // Previous / play-pause / next in one tile (a row when wider than tall, stacked otherwise).
-        new("media", "Media controls", Col: 1, Row: 3, W: 3, DefaultColor: "#37474F", DefaultVisible: false),
+        new("media", "Controles multimedia", Col: 1, Row: 3, W: 3, DefaultColor: "#37474F", DefaultVisible: false),
 
         // Microphone mute (phone side: MicWidget.java).
-        new("mic", "Microphone mute", Col: 1, Row: 3, DefaultColor: "#37474F", DefaultVisible: false),
+        new("mic", "Silenciar micrófono", Col: 1, Row: 3, DefaultColor: "#37474F", DefaultVisible: false),
 
         // Per-application volume faders (phone side: MixerWidget.java). Best at 3+ cells wide.
-        new("mixer", "Audio mixer", Col: 1, Row: 2, W: 3, H: 2, DefaultColor: "#1E88E5", DefaultVisible: false, ColorLabel: "Fader color"),
+        new("mixer", "Mezclador de audio", Col: 1, Row: 2, W: 3, H: 2, DefaultColor: "#1E88E5", DefaultVisible: false, ColorLabel: "Color del control"),
 
         // Example of a custom widget with options (phone side: ClockWidget.java).
-        new("clock", "Clock", Col: 1, Row: 0, W: 2, DefaultColor: "#1B2630", ColorLabel: "Background color", DefaultVisible: false, Options: new[]
+        new("clock", "Reloj", Col: 1, Row: 0, W: 2, DefaultColor: "#1B2630", ColorLabel: "Color de fondo", DefaultVisible: false, Options: new[]
         {
-            new WidgetOption("format", "Hours", "24h", new[] { "24h", "12h" }),
-            new WidgetOption("seconds", "Seconds", "off", new[] { "off", "on" }),
+            new WidgetOption("format", "Horas", "24h", new[] { "24h", "12h" }),
+            new WidgetOption("seconds", "Segundos", "off", new[] { "off", "on" }),
         }),
     };
 

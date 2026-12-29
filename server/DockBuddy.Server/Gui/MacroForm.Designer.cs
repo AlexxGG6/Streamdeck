@@ -45,7 +45,7 @@ partial class MacroForm
         lblHelp.Location = new Point(16, 14);
         lblHelp.Name = "lblHelp";
         lblHelp.Size = new Size(488, 20);
-        lblHelp.Text = "The steps run top to bottom when the button is tapped (waits add up to at most 30 s).";
+        lblHelp.Text = "Los pasos se ejecutan en orden al tocar el botón (esperas: máximo 30 s en total).";
 
         // lstSteps
         lstSteps.BackColor = Theme.Field;
@@ -59,15 +59,15 @@ partial class MacroForm
         lstSteps.SelectedIndexChanged += (_, _) => UpdateButtons();
         lstSteps.DoubleClick += (_, _) => EditStep();
 
-        Side(btnAdd, "btnAdd", "Add…", 40, 1);
+        Side(btnAdd, "btnAdd", "Añadir…", 40, 1);
         btnAdd.Click += (_, _) => AddStep();
-        Side(btnEdit, "btnEdit", "Edit…", 80, 2);
+        Side(btnEdit, "btnEdit", "Editar…", 80, 2);
         btnEdit.Click += (_, _) => EditStep();
-        Side(btnRemove, "btnRemove", "Remove", 120, 3);
+        Side(btnRemove, "btnRemove", "Quitar", 120, 3);
         btnRemove.Click += (_, _) => RemoveStep();
-        Side(btnUp, "btnUp", "Move up", 170, 4);
+        Side(btnUp, "btnUp", "Subir", 170, 4);
         btnUp.Click += (_, _) => MoveStep(-1);
-        Side(btnDown, "btnDown", "Move down", 210, 5);
+        Side(btnDown, "btnDown", "Bajar", 210, 5);
         btnDown.Click += (_, _) => MoveStep(1);
 
         Theme.StyleButton(btnCancel);
@@ -76,7 +76,7 @@ partial class MacroForm
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(95, 34);
         btnCancel.TabIndex = 7;
-        btnCancel.Text = "Cancel";
+        btnCancel.Text = "Cancelar";
 
         Theme.StyleButton(btnOk);
         btnOk.DialogResult = DialogResult.OK;
@@ -84,7 +84,7 @@ partial class MacroForm
         btnOk.Name = "btnOk";
         btnOk.Size = new Size(95, 34);
         btnOk.TabIndex = 6;
-        btnOk.Text = "Done";
+        btnOk.Text = "Listo";
 
         // MacroForm
         AcceptButton = btnOk;
@@ -102,7 +102,7 @@ partial class MacroForm
         Name = "MacroForm";
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Macro steps";
+        Text = "Pasos de la macro";
         ResumeLayout(false);
     }
 

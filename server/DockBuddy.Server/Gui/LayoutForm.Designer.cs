@@ -53,7 +53,7 @@ partial class LayoutForm
         lblPage.Location = new Point(16, 18);
         lblPage.Name = "lblPage";
         lblPage.Size = new Size(46, 28);
-        lblPage.Text = "Page";
+        lblPage.Text = "Página";
         lblPage.TextAlign = ContentAlignment.MiddleLeft;
 
         // cboPage
@@ -66,19 +66,19 @@ partial class LayoutForm
         Theme.StyleField(cboPage);
 
         // page buttons
-        SetupButton(btnAddPage, "btnAddPage", "Add", 226, 16, 62, 1);
+        SetupButton(btnAddPage, "btnAddPage", "Añadir", 226, 16, 62, 1);
         btnAddPage.Click += (_, _) => AddPage();
-        tips.SetToolTip(btnAddPage, "Add an empty page");
-        SetupButton(btnRenamePage, "btnRenamePage", "Rename", 294, 16, 80, 2);
+        tips.SetToolTip(btnAddPage, "Añadir una página vacía");
+        SetupButton(btnRenamePage, "btnRenamePage", "Renombrar", 294, 16, 80, 2);
         btnRenamePage.Click += (_, _) => RenamePage();
-        SetupButton(btnDeletePage, "btnDeletePage", "Delete", 380, 16, 72, 3);
+        SetupButton(btnDeletePage, "btnDeletePage", "Eliminar", 380, 16, 72, 3);
         btnDeletePage.Click += (_, _) => DeletePage();
-        SetupButton(btnExportPage, "btnExportPage", "Export…", 458, 16, 94, 9);
+        SetupButton(btnExportPage, "btnExportPage", "Exportar…", 458, 16, 94, 9);
         btnExportPage.Click += (_, _) => ExportPage();
-        tips.SetToolTip(btnExportPage, "Save this page to a file you can share");
-        SetupButton(btnImportPage, "btnImportPage", "Import…", 558, 16, 94, 10);
+        tips.SetToolTip(btnExportPage, "Guardar esta página en un archivo para compartir");
+        SetupButton(btnImportPage, "btnImportPage", "Importar…", 558, 16, 94, 10);
         btnImportPage.Click += (_, _) => ImportPage();
-        tips.SetToolTip(btnImportPage, "Add a page from a file");
+        tips.SetToolTip(btnImportPage, "Añadir una página desde un archivo");
 
         // tblBoard: 7 x 4 cells (cells are created in code)
         tblBoard.BackColor = Color.Black;
@@ -99,7 +99,7 @@ partial class LayoutForm
         lblApp.Location = new Point(16, 496);
         lblApp.Name = "lblApp";
         lblApp.Size = new Size(330, 28);
-        lblApp.Text = "Show this page automatically when this app is in front (optional)";
+        lblApp.Text = "Mostrar esta página cuando esta app esté al frente (opcional)";
         lblApp.TextAlign = ContentAlignment.MiddleLeft;
 
         // cboApp: pick any installed program (or one that is running) or type its process name; "(none)" turns it off
@@ -122,11 +122,11 @@ partial class LayoutForm
         lblHelp.Location = new Point(16, 534);
         lblHelp.Name = "lblHelp";
         lblHelp.Size = new Size(620, 40);
-        lblHelp.Text = "Click a cell to add or edit a button or widget. Drag a button or widget onto another cell to move it (a button onto a button swaps). " +
-                       "Changes are saved straight away and appear on the phone.";
+        lblHelp.Text = "Pulsa una celda para añadir o editar. Arrastra un botón o widget a otra celda para moverlo. " +
+                       "Los cambios se guardan al momento y aparecen en el móvil.";
 
         // btnClose
-        SetupButton(btnClose, "btnClose", "Close", 664, 538, 100, 7);
+        SetupButton(btnClose, "btnClose", "Cerrar", 664, 538, 100, 7);
         btnClose.DialogResult = DialogResult.OK;
 
         // LayoutForm
@@ -144,7 +144,7 @@ partial class LayoutForm
         Name = "LayoutForm";
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Edit layout";
+        Text = "Editar diseño";
         ResumeLayout(false);
     }
 

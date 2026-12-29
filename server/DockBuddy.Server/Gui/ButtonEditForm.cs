@@ -17,13 +17,13 @@ public sealed partial class ButtonEditForm : Form
 
     private static readonly string[] Hints =
     {
-        "Program, file, folder or URL (e.g. notepad.exe)",
-        "Command line (e.g. ipconfig /all)",
-        "Path to a .ps1, .bat, .cmd or .py script",
-        "Keys (e.g. ctrl+shift+esc, win+d, media_play_pause, f5)",
+        "Programa, archivo, carpeta o URL (ej. notepad.exe)",
+        "Comando (ej. ipconfig /all)",
+        "Ruta de un script .ps1, .bat, .cmd o .py",
+        "Teclas (ej. ctrl+shift+esc, win+d, media_play_pause, f5)",
         "lock, sleep, hibernate, screenoff, shutdown, restart, logoff",
         "up, down, mute, unmute, toggle-mute, a level 0-100, or mic-mute, mic-unmute, mic-toggle",
-        "Several actions in a row: click Edit steps…"
+        "Varias acciones seguidas: pulsa Editar pasos…"
     };
 
     private static readonly int[] Presets = { 0x1E88E5, 0x43A047, 0xE53935, 0xFB8C00, 0x8E24AA, 0x00897B, 0x546E7A, 0x6D4C41, 0x3949AB, 0xD81B60, 0xFDD835, 0x212121 };
@@ -48,7 +48,7 @@ public sealed partial class ButtonEditForm : Form
         _store = store;
         _isAlt = isAlt;
         InitializeComponent();
-        Text = isAlt ? "Second state" : isNew ? "New button" : "Edit button";
+        Text = isAlt ? "Segundo estado" : isNew ? "Nuevo botón" : "Editar botón";
         btnDelete.Visible = !isNew && !isAlt;
         chkToggle.Visible = btnAlt.Visible = !isAlt;
         _steps = (button.Steps ?? new()).Select(s => new MacroStep { Type = s.Type, Value = s.Value, Args = s.Args, DelayMs = s.DelayMs }).ToList();
@@ -57,14 +57,14 @@ public sealed partial class ButtonEditForm : Form
         btnAlt.Enabled = chkToggle.Checked;
 
         cboIcon.Items.AddRange(Icons.Select(i => i.Length == 0 ? "(none)" : i).ToArray<object>());
-        cboIcon.Items.Add("Custom image…");
+        cboIcon.Items.Add("Imagen propia…");
         cboType.Items.AddRange(Types);
         // Mix in RGB -> BGR for the dialog's custom colors.
         colorDialog.CustomColors = Presets.Select(c => ((c & 0xFF) << 16) | (c & 0xFF00) | (c >> 16)).ToArray();
 
         txtLabel.Text = button.Label;
         cboIcon.SelectedIndex = IconStore.IsCustom(button.Icon) ? CustomIndex : Math.Max(0, Array.IndexOf(Icons, button.Icon));
-        if (cboIcon.SelectedIndex == CustomIndex) cboIcon.Items[CustomIndex] = "Custom image";
+        if (cboIcon.SelectedIndex == CustomIndex) cboIcon.Items[CustomIndex] = "Imagen propia";
         _iconIndex = cboIcon.SelectedIndex;
         cboType.SelectedIndex = Math.Max(0, Array.IndexOf(Types, button.Type));
         txtValue.Text = button.Value;
@@ -83,7 +83,7 @@ public sealed partial class ButtonEditForm : Form
         {
             _pickedImage = openImage.FileName;
             _iconIndex = CustomIndex;
-            cboIcon.Items[CustomIndex] = "Custom: " + Path.GetFileName(_pickedImage);
+            cboIcon.Items[CustomIndex] = "Propia: " + Path.GetFileName(_pickedImage);
         }
         else cboIcon.SelectedIndex = _iconIndex; // cancelled: keep the previous choice
     }
@@ -109,7 +109,7 @@ public sealed partial class ButtonEditForm : Form
         {
             _alt = ConfigStore.CloneButton(_button);
             _alt.Alt = null;
-            _alt.Label = txtLabel.Text.Trim().Length > 0 ? txtLabel.Text.Trim() + " (2)" : "Second state";
+            _alt.Label = txtLabel.Text.Trim().Length > 0 ? txtLabel.Text.Trim() + " (2)" : "Segundo estado";
         }
     }
 
@@ -139,7 +139,7 @@ public sealed partial class ButtonEditForm : Form
             try { icon = IconStore.Import(_store, _pickedImage); }
             catch (Exception ex)
             {
-                MessageBox.Show(this, "Could not use that image: " + ex.Message, "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "No se pudo usar la imagen: " + ex.Message, "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
@@ -154,7 +154,7 @@ public sealed partial class ButtonEditForm : Form
         var isMacro = Types[Math.Max(0, cboType.SelectedIndex)] == "macro";
         if (isMacro && _steps.Count == 0)
         {
-            MessageBox.Show(this, "Add at least one step to the macro.", "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(this, "Añade al menos un paso a la macro.", "DockBuddy", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
         _button.Label = txtLabel.Text.Trim();
@@ -169,7 +169,7 @@ public sealed partial class ButtonEditForm : Form
             if (!chkToggle.Checked && _button.Alt != null) IconStore.DeleteAll(_store, _button.Alt);
             _button.Alt = chkToggle.Checked ? _alt : null;
         }
-        if (_button.Label.Length == 0) _button.Label = _button.Value.Length > 0 ? _button.Value : "Button";
+        if (_button.Label.Length == 0) _button.Label = _button.Value.Length > 0 ? _button.Value : "Botón";
         DialogResult = DialogResult.OK;
     }
 }

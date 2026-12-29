@@ -17,8 +17,6 @@ public sealed class WindowsVolumeControl : IVolumeControl
 
     public WindowsVolumeControl(bool microphone = false) => _dataFlow = microphone ? 1 : 0;
 
-    [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")]
-    private class MMDeviceEnumeratorComObject { }
 
     [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IMMDeviceEnumerator
@@ -53,7 +51,7 @@ public sealed class WindowsVolumeControl : IVolumeControl
 
     private IAudioEndpointVolume Endpoint()
     {
-        var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorComObject();
+        var enumerator = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E"))!)!;
         Marshal.ThrowExceptionForHR(enumerator.GetDefaultAudioEndpoint(_dataFlow, 1 /*multimedia*/, out var device));
         var iid = typeof(IAudioEndpointVolume).GUID;
         Marshal.ThrowExceptionForHR(device.Activate(ref iid, 23 /*CLSCTX_ALL*/, IntPtr.Zero, out var obj));
@@ -62,25 +60,25 @@ public sealed class WindowsVolumeControl : IVolumeControl
 
     private static Guid _ctx = Guid.Empty;
 
-    public float GetLevel()
+    public float GetLevel() => AudioThread.Run(() =>
     {
         Marshal.ThrowExceptionForHR(Endpoint().GetMasterVolumeLevelScalar(out var v));
         return v * 100f;
-    }
+    });
 
-    public void SetLevel(float level)
+    public void SetLevel(float level) => AudioThread.Run(() =>
     {
         level = Math.Clamp(level, 0f, 100f) / 100f;
         Marshal.ThrowExceptionForHR(Endpoint().SetMasterVolumeLevelScalar(level, ref _ctx));
-    }
+    });
 
-    public bool GetMute()
+    public bool GetMute() => AudioThread.Run(() =>
     {
         Marshal.ThrowExceptionForHR(Endpoint().GetMute(out var m));
         return m;
-    }
+    });
 
-    public void SetMute(bool mute) => Marshal.ThrowExceptionForHR(Endpoint().SetMute(mute, ref _ctx));
+    public void SetMute(bool mute) => AudioThread.Run(() => Marshal.ThrowExceptionForHR(Endpoint().SetMute(mute, ref _ctx)));
 }
 
 /// <summary>In-memory stand-in used by --dev mode on non-Windows hosts.</summary>

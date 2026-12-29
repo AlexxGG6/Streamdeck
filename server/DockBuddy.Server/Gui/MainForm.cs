@@ -23,7 +23,7 @@ public sealed partial class MainForm : Form
 
         InitializeComponent();
         Icon = trayIcon.Icon = LoadIcon();
-        lblStatus.Text = $"● Running on {info.Name}";
+        lblStatus.Text = $"● Activo en {info.Name}";
         lblToken.Text = info.Token;
         txtAddresses.Text = info.Addresses.Length > 0
             ? string.Join(Environment.NewLine, info.Addresses.Select(a => $"{a}:{info.Port}"))
@@ -53,7 +53,7 @@ public sealed partial class MainForm : Form
 
     private void CopyToken()
     {
-        try { Clipboard.SetText(_info.Token); trayIcon.ShowBalloonTip(1500, "DockBuddy", "Token copied", ToolTipIcon.Info); }
+        try { Clipboard.SetText(_info.Token); trayIcon.ShowBalloonTip(1500, "DockBuddy", "Código copiado", ToolTipIcon.Info); }
         catch { /* clipboard can be locked by another app; nothing useful to do */ }
     }
 
@@ -62,7 +62,7 @@ public sealed partial class MainForm : Form
         Hide(); // a hidden window has no taskbar button
         if (_tipShown) return;
         _tipShown = true;
-        trayIcon.ShowBalloonTip(2500, "DockBuddy is still running", "Click the tray icon to open it again.", ToolTipIcon.Info);
+        trayIcon.ShowBalloonTip(2500, "DockBuddy sigue abierto", "Pulsa el icono de la bandeja para volver a abrirlo.", ToolTipIcon.Info);
     }
 
     public void ShowFromTray()

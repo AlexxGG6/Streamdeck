@@ -126,7 +126,14 @@ app.MapPost("/api/mic", (MicRequest req) =>
 app.MapGet("/api/mixer", () =>
 {
     try { return Results.Json(mixer.List(), ConfigStore.Json); }
-    catch (Exception ex) { return Results.Json(new { error = ex.GetType().Name + ": " + ex.Message }, statusCode: 500); }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine(ex);
+        // Full stack trace on the desktop, so the failing Core Audio call can be identified.
+        try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "mezclador-error.txt"), ex.ToString()); }
+        catch { /* the log is optional */ }
+        return Results.Json(new { error = ex.GetType().Name + ": " + ex.Message }, statusCode: 500);
+    }
 });
 app.MapPost("/api/mixer", (MixerRequest req) =>
 {
@@ -136,7 +143,14 @@ app.MapPost("/api/mixer", (MixerRequest req) =>
             return Results.NotFound(new { error = "No such app" });
         return Results.Json(mixer.List(), ConfigStore.Json);
     }
-    catch (Exception ex) { return Results.Json(new { error = ex.GetType().Name + ": " + ex.Message }, statusCode: 500); }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine(ex);
+        // Full stack trace on the desktop, so the failing Core Audio call can be identified.
+        try { File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "mezclador-error.txt"), ex.ToString()); }
+        catch { /* the log is optional */ }
+        return Results.Json(new { error = ex.GetType().Name + ": " + ex.Message }, statusCode: 500);
+    }
 });
 
 // UDP discovery: reply to "DOCKBUDDY_DISCOVER" with the server's name and port.

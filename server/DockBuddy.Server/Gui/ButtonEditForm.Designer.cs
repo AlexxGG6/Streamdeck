@@ -65,12 +65,12 @@ partial class ButtonEditForm
         SuspendLayout();
 
         // captions
-        SetCaption(lblLabel, "lblLabel", "Label", 16, 16);
-        SetCaption(lblIcon, "lblIcon", "Icon", 16, 70);
+        SetCaption(lblLabel, "lblLabel", "Nombre", 16, 16);
+        SetCaption(lblIcon, "lblIcon", "Icono", 16, 70);
         SetCaption(lblColor, "lblColor", "Color", 236, 70);
-        SetCaption(lblType, "lblType", "Action", 16, 124);
-        SetCaption(lblValue, "lblValue", "Value", 16, 178);
-        SetCaption(lblArgs, "lblArgs", "Arguments (optional)", 16, 250);
+        SetCaption(lblType, "lblType", "Acción", 16, 124);
+        SetCaption(lblValue, "lblValue", "Valor", 16, 178);
+        SetCaption(lblArgs, "lblArgs", "Argumentos (opcional)", 16, 250);
 
         // txtLabel
         txtLabel.Location = new Point(16, 36);
@@ -88,7 +88,7 @@ partial class ButtonEditForm
 
         // openImage
         openImage.Filter = "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.ico|All files|*.*";
-        openImage.Title = "Choose an icon image";
+        openImage.Title = "Elegir imagen de icono";
 
         // pnlSwatch
         pnlSwatch.BorderStyle = BorderStyle.FixedSingle;
@@ -103,7 +103,7 @@ partial class ButtonEditForm
         btnColor.Name = "btnColor";
         btnColor.Size = new Size(110, 32);
         btnColor.TabIndex = 3;
-        btnColor.Text = "Choose…";
+        btnColor.Text = "Elegir…";
         btnColor.Click += (_, _) => ChooseColor();
 
         // cboType
@@ -120,7 +120,7 @@ partial class ButtonEditForm
         btnSteps.Name = "btnSteps";
         btnSteps.Size = new Size(228, 32);
         btnSteps.TabIndex = 12;
-        btnSteps.Text = "Edit steps…";
+        btnSteps.Text = "Editar pasos…";
         btnSteps.Visible = false;
         btnSteps.Click += (_, _) => EditSteps();
 
@@ -132,7 +132,7 @@ partial class ButtonEditForm
         chkToggle.Name = "chkToggle";
         chkToggle.Size = new Size(280, 28);
         chkToggle.TabIndex = 8;
-        chkToggle.Text = "Toggle: taps alternate with a second state";
+        chkToggle.Text = "Alternar entre dos estados al tocar";
         chkToggle.CheckedChanged += (_, _) => ToggleChanged();
 
         // btnAlt
@@ -141,7 +141,7 @@ partial class ButtonEditForm
         btnAlt.Name = "btnAlt";
         btnAlt.Size = new Size(160, 32);
         btnAlt.TabIndex = 9;
-        btnAlt.Text = "Second state…";
+        btnAlt.Text = "Segundo estado…";
         btnAlt.Click += (_, _) => EditAlt();
 
         // txtValue
@@ -171,7 +171,7 @@ partial class ButtonEditForm
         btnDelete.Name = "btnDelete";
         btnDelete.Size = new Size(100, 34);
         btnDelete.TabIndex = 13;
-        btnDelete.Text = "Delete";
+        btnDelete.Text = "Eliminar";
         btnDelete.Click += (_, _) => { Deleted = true; DialogResult = DialogResult.OK; };
 
         Theme.StyleButton(btnCancel);
@@ -180,14 +180,14 @@ partial class ButtonEditForm
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(95, 34);
         btnCancel.TabIndex = 11;
-        btnCancel.Text = "Cancel";
+        btnCancel.Text = "Cancelar";
 
         Theme.StyleButton(btnOk);
         btnOk.Location = new Point(369, 356);
         btnOk.Name = "btnOk";
         btnOk.Size = new Size(95, 34);
         btnOk.TabIndex = 10;
-        btnOk.Text = "Save";
+        btnOk.Text = "Guardar";
         btnOk.Click += (_, _) => Accept();
 
         foreach (var c in new Control[] { txtLabel, cboIcon, cboType, txtValue, txtArgs }) Theme.StyleField(c);
@@ -212,7 +212,7 @@ partial class ButtonEditForm
         Name = "ButtonEditForm";
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Button";
+        Text = "Botón";
         ResumeLayout(false);
         PerformLayout();
     }

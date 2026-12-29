@@ -19,8 +19,6 @@ public interface IAppMixer
 /// <summary>Per-app volume through the Core Audio session API on the default playback device.</summary>
 public sealed class WindowsAppMixer : IAppMixer
 {
-    [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")]
-    private class MMDeviceEnumeratorComObject { }
 
     [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IMMDeviceEnumerator
@@ -93,7 +91,7 @@ public sealed class WindowsAppMixer : IAppMixer
 
     private static IAudioSessionManager2 Manager()
     {
-        var enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorComObject();
+        var enumerator = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E"))!)!;
         Marshal.ThrowExceptionForHR(enumerator.GetDefaultAudioEndpoint(0 /*render*/, 1 /*multimedia*/, out var device));
         var iid = typeof(IAudioSessionManager2).GUID;
         Marshal.ThrowExceptionForHR(device.Activate(ref iid, 23 /*CLSCTX_ALL*/, IntPtr.Zero, out var obj));
@@ -133,7 +131,7 @@ public sealed class WindowsAppMixer : IAppMixer
         return list;
     }
 
-    public List<MixerApp> List()
+    public List<MixerApp> List() => AudioThread.Run(() =>
     {
         return Sessions()
             .GroupBy(s => s.Name, StringComparer.OrdinalIgnoreCase)
@@ -156,9 +154,9 @@ public sealed class WindowsAppMixer : IAppMixer
             })
             .OrderByDescending(a => a.Active).ThenBy(a => a.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
-    }
+    });
 
-    public bool Set(string name, int? level, bool? mute)
+    public bool Set(string name, int? level, bool? mute) => AudioThread.Run(() =>
     {
         var found = false;
         foreach (var s in Sessions().Where(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
@@ -172,7 +170,7 @@ public sealed class WindowsAppMixer : IAppMixer
             catch (COMException) { /* session ended */ }
         }
         return found;
-    }
+    });
 }
 
 /// <summary>A few pretend apps for --dev mode on non-Windows hosts.</summary>

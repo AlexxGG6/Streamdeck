@@ -10,10 +10,10 @@ public sealed partial class StepForm : Form
 
     private static readonly string[] Hints =
     {
-        "Keys (e.g. ctrl+c, win+d, media_play_pause)",
-        "Program, file, folder or URL",
-        "Command line (e.g. ipconfig /all)",
-        "Path to a .ps1, .bat, .cmd or .py script",
+        "Teclas (ej. ctrl+c, win+d, media_play_pause)",
+        "Programa, archivo, carpeta o URL",
+        "Comando (ej. ipconfig /all)",
+        "Ruta de un script .ps1, .bat, .cmd o .py",
         "lock, sleep, screenoff, shutdown, restart, logoff",
         "up, down, mute, unmute, toggle-mute, a level 0-100, or mic-mute, mic-unmute, mic-toggle",
         "playpause, next, prev, seek:+10, seek:-10"

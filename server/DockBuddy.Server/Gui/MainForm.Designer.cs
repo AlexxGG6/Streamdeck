@@ -77,7 +77,7 @@ partial class MainForm
         lblStatus.Name = "lblStatus";
         lblStatus.Size = new Size(432, 24);
         lblStatus.TabIndex = 1;
-        lblStatus.Text = "● Running";
+        lblStatus.Text = "● Activo";
         lblStatus.TextAlign = ContentAlignment.MiddleLeft;
 
         // lblTokenCaption
@@ -88,7 +88,7 @@ partial class MainForm
         lblTokenCaption.Name = "lblTokenCaption";
         lblTokenCaption.Size = new Size(300, 20);
         lblTokenCaption.TabIndex = 2;
-        lblTokenCaption.Text = "Pairing token";
+        lblTokenCaption.Text = "Código de emparejamiento";
         lblTokenCaption.TextAlign = ContentAlignment.MiddleLeft;
 
         // lblToken
@@ -110,7 +110,7 @@ partial class MainForm
         btnCopyToken.Name = "btnCopyToken";
         btnCopyToken.Size = new Size(120, 34);
         btnCopyToken.TabIndex = 4;
-        btnCopyToken.Text = "Copy token";
+        btnCopyToken.Text = "Copiar código";
         btnCopyToken.Click += (_, _) => CopyToken();
 
         // lblAddressCaption
@@ -121,7 +121,7 @@ partial class MainForm
         lblAddressCaption.Name = "lblAddressCaption";
         lblAddressCaption.Size = new Size(432, 20);
         lblAddressCaption.TabIndex = 5;
-        lblAddressCaption.Text = "Enter one of these addresses in the app";
+        lblAddressCaption.Text = "Escribe una de estas direcciones en la app";
         lblAddressCaption.TextAlign = ContentAlignment.MiddleLeft;
 
         // txtAddresses
@@ -145,7 +145,7 @@ partial class MainForm
         chkAutostart.Name = "chkAutostart";
         chkAutostart.Size = new Size(432, 24);
         chkAutostart.TabIndex = 7;
-        chkAutostart.Text = "Start with Windows (minimized to the tray)";
+        chkAutostart.Text = "Iniciar con Windows (en la bandeja)";
         chkAutostart.UseVisualStyleBackColor = false;
         chkAutostart.CheckedChanged += (_, _) => OnAutostartChanged();
 
@@ -155,7 +155,7 @@ partial class MainForm
         btnMinimize.Name = "btnMinimize";
         btnMinimize.Size = new Size(140, 34);
         btnMinimize.TabIndex = 8;
-        btnMinimize.Text = "Minimize to tray";
+        btnMinimize.Text = "Minimizar a la bandeja";
         btnMinimize.Click += (_, _) => HideToTray();
 
         // btnEditLayout
@@ -164,7 +164,7 @@ partial class MainForm
         btnEditLayout.Name = "btnEditLayout";
         btnEditLayout.Size = new Size(140, 34);
         btnEditLayout.TabIndex = 9;
-        btnEditLayout.Text = "Edit layout…";
+        btnEditLayout.Text = "Editar diseño…";
         btnEditLayout.Click += (_, _) => EditLayout();
 
         // btnQuit
@@ -173,29 +173,29 @@ partial class MainForm
         btnQuit.Name = "btnQuit";
         btnQuit.Size = new Size(100, 34);
         btnQuit.TabIndex = 10;
-        btnQuit.Text = "Quit";
+        btnQuit.Text = "Salir";
         btnQuit.Click += (_, _) => Quit();
 
         // trayMenu
         trayMenu.Items.AddRange(new ToolStripItem[] { menuOpen, menuEditLayout, menuCopyToken, menuSeparator, menuQuit });
         trayMenu.Name = "trayMenu";
         menuOpen.Name = "menuOpen";
-        menuOpen.Text = "Open DockBuddy";
+        menuOpen.Text = "Abrir DockBuddy";
         menuOpen.Click += (_, _) => ShowFromTray();
         menuEditLayout.Name = "menuEditLayout";
-        menuEditLayout.Text = "Edit layout…";
+        menuEditLayout.Text = "Editar diseño…";
         menuEditLayout.Click += (_, _) => { ShowFromTray(); EditLayout(); };
         menuCopyToken.Name = "menuCopyToken";
-        menuCopyToken.Text = "Copy token";
+        menuCopyToken.Text = "Copiar código";
         menuCopyToken.Click += (_, _) => CopyToken();
         menuSeparator.Name = "menuSeparator";
         menuQuit.Name = "menuQuit";
-        menuQuit.Text = "Quit";
+        menuQuit.Text = "Salir";
         menuQuit.Click += (_, _) => Quit();
 
         // trayIcon
         trayIcon.ContextMenuStrip = trayMenu;
-        trayIcon.Text = "DockBuddy Server - running";
+        trayIcon.Text = "Servidor DockBuddy - activo";
         trayIcon.Visible = true;
         trayIcon.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) ShowFromTray(); };
 

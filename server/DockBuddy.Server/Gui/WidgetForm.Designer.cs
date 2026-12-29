@@ -57,7 +57,7 @@ partial class WidgetForm
         lblKind.Size = new Size(328, 28);
 
         // size row
-        Caption(lblSize, "lblSize", "Size", 16, 56, 200);
+        Caption(lblSize, "lblSize", "Tamaño", 16, 56, 200);
         Number(numW, "numW", 16, 78, 0);
         lblTimes.AutoSize = false;
         lblTimes.BackColor = Color.Transparent;
@@ -87,7 +87,7 @@ partial class WidgetForm
         btnColor.Name = "btnColor";
         btnColor.Size = new Size(110, 32);
         btnColor.TabIndex = 3;
-        btnColor.Text = "Choose…";
+        btnColor.Text = "Elegir…";
         btnColor.Click += (_, _) => ChooseColor();
 
         // buttons
@@ -96,7 +96,7 @@ partial class WidgetForm
         btnRemove.Name = "btnRemove";
         btnRemove.Size = new Size(110, 34);
         btnRemove.TabIndex = 6;
-        btnRemove.Text = "Remove";
+        btnRemove.Text = "Quitar";
         btnRemove.Click += (_, _) => Remove();
 
         Theme.StyleButton(btnCancel);
@@ -105,14 +105,14 @@ partial class WidgetForm
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(95, 34);
         btnCancel.TabIndex = 5;
-        btnCancel.Text = "Cancel";
+        btnCancel.Text = "Cancelar";
 
         Theme.StyleButton(btnOk);
         btnOk.Location = new Point(257, 192);
         btnOk.Name = "btnOk";
         btnOk.Size = new Size(95, 34);
         btnOk.TabIndex = 4;
-        btnOk.Text = "Save";
+        btnOk.Text = "Guardar";
         btnOk.Click += (_, _) => Accept();
 
         // WidgetForm

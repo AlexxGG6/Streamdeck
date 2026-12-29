@@ -18,7 +18,7 @@ internal static class Prompt
         var box = new TextBox { Text = initial, Left = 16, Top = 16, Width = 308 };
         Theme.StyleField(box);
         var ok = new Button { Text = "OK", Left = 154, Top = 62, Width = 80, Height = 30, DialogResult = DialogResult.OK };
-        var cancel = new Button { Text = "Cancel", Left = 244, Top = 62, Width = 80, Height = 30, DialogResult = DialogResult.Cancel };
+        var cancel = new Button { Text = "Cancelar", Left = 244, Top = 62, Width = 80, Height = 30, DialogResult = DialogResult.Cancel };
         Theme.StyleButton(ok);
         Theme.StyleButton(cancel);
         f.Controls.AddRange(new Control[] { box, ok, cancel });

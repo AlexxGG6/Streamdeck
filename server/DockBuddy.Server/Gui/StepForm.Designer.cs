@@ -43,7 +43,7 @@ partial class StepForm
         ((System.ComponentModel.ISupportInitialize)numDelay).BeginInit();
         SuspendLayout();
 
-        Caption(lblType, "lblType", "Action", 16, 14);
+        Caption(lblType, "lblType", "Acción", 16, 14);
         cboType.DropDownStyle = ComboBoxStyle.DropDownList;
         cboType.Location = new Point(16, 34);
         cboType.Name = "cboType";
@@ -51,7 +51,7 @@ partial class StepForm
         cboType.TabIndex = 0;
         cboType.SelectedIndexChanged += (_, _) => UpdateHint();
 
-        Caption(lblValue, "lblValue", "Value", 16, 72);
+        Caption(lblValue, "lblValue", "Valor", 16, 72);
         txtValue.Location = new Point(16, 92);
         txtValue.Name = "txtValue";
         txtValue.Size = new Size(408, 27);
@@ -64,13 +64,13 @@ partial class StepForm
         lblHint.Name = "lblHint";
         lblHint.Size = new Size(408, 20);
 
-        Caption(lblArgs, "lblArgs", "Arguments (optional)", 16, 148);
+        Caption(lblArgs, "lblArgs", "Argumentos (opcional)", 16, 148);
         txtArgs.Location = new Point(16, 168);
         txtArgs.Name = "txtArgs";
         txtArgs.Size = new Size(408, 27);
         txtArgs.TabIndex = 2;
 
-        Caption(lblDelay, "lblDelay", "Wait after this step (ms)", 16, 206);
+        Caption(lblDelay, "lblDelay", "Espera después del paso (ms)", 16, 206);
         numDelay.BackColor = Theme.Field;
         numDelay.ForeColor = Color.White;
         numDelay.BorderStyle = BorderStyle.FixedSingle;
@@ -89,14 +89,14 @@ partial class StepForm
         btnCancel.Name = "btnCancel";
         btnCancel.Size = new Size(95, 34);
         btnCancel.TabIndex = 5;
-        btnCancel.Text = "Cancel";
+        btnCancel.Text = "Cancelar";
 
         Theme.StyleButton(btnOk);
         btnOk.Location = new Point(329, 270);
         btnOk.Name = "btnOk";
         btnOk.Size = new Size(95, 34);
         btnOk.TabIndex = 4;
-        btnOk.Text = "Save";
+        btnOk.Text = "Guardar";
         btnOk.Click += (_, _) => Accept();
 
         AcceptButton = btnOk;
@@ -114,7 +114,7 @@ partial class StepForm
         Name = "StepForm";
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = "Macro step";
+        Text = "Paso de la macro";
         ((System.ComponentModel.ISupportInitialize)numDelay).EndInit();
         ResumeLayout(false);
     }
