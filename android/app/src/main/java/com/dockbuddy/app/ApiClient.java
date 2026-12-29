@@ -110,7 +110,7 @@ public class ApiClient {
                     c.setConnectTimeout(4000);
                     c.setReadTimeout(30000);
                     c.setRequestProperty("X-DockBuddy-Token", token);
-                    if (c.getResponseCode() != 200) throw new IOException("Server error " + c.getResponseCode());
+                    if (c.getResponseCode() != 200) throw new IOException("Error del servidor " + c.getResponseCode());
                     final long total = c.getContentLength();
                     File dir = dest.getParentFile();
                     if (dir != null && !dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) {
@@ -156,7 +156,7 @@ public class ApiClient {
             c.setConnectTimeout(4000);
             c.setReadTimeout(35000);
             c.setRequestProperty("X-DockBuddy-Token", token);
-            c.setRequestProperty("Accept", "application/json");
+            c.setRequestProperty("Aceptar", "application/json");
             if (body != null) {
                 byte[] data = body.toString().getBytes("UTF-8");
                 c.setDoOutput(true);
@@ -167,13 +167,13 @@ public class ApiClient {
                 os.close();
             }
             int code = c.getResponseCode();
-            if (code == 401) throw new IOException("Wrong token");
+            if (code == 401) throw new IOException("Código incorrecto");
             InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
             String text = in == null ? "" : read(in);
             if (code >= 400) {
                 String detail = "";
                 try { detail = new JSONObject(text).optString("error"); } catch (Exception ignored) { }
-                throw new IOException("Server error " + code + (detail.length() > 0 ? ": " + detail : ""));
+                throw new IOException("Error del servidor " + code + (detail.length() > 0 ? ": " + detail : ""));
             }
             if (text.length() == 0) return new JSONObject();
             if (text.trim().startsWith("[")) return new JSONObject().put("items", new org.json.JSONArray(text)); // bare arrays arrive as {"items": [...]}

@@ -127,7 +127,7 @@ public class Deck {
                 JSONObject pj = pages.optJSONObject(i);
                 if (pj == null) continue;
                 Page p = new Page();
-                p.name = pj.optString("name", "Page " + (i + 1));
+                p.name = pj.optString("name", "Página " + (i + 1));
                 p.app = pj.optString("app", "");
                 // per-page widgets; an older server sends one deck-wide list instead
                 List<Widget> ws = parseWidgets(pj.optJSONArray("widgets"));

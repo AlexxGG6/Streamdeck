@@ -22,5 +22,5 @@ class MenuWidget extends DeckWidget {
         bind();
     }
 
-    private void bind() { tile.bind(DeckActivity.tile("Menu", "more", color(0x263238))); }
+    private void bind() { tile.bind(DeckActivity.tile("Menú", "more", color(0x263238))); }
 }

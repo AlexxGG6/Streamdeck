@@ -5,7 +5,7 @@ import android.view.View;
 
 import org.json.JSONObject;
 
-/** Mutes and unmutes the PC's microphone; shows "Mic off" in red while muted. */
+/** Mutes and unmutes the PC's microphone; shows "Micro apagado" in red while muted. */
 class MicWidget extends DeckWidget {
     private static final long POLL_MS = 2000;
 
@@ -69,6 +69,6 @@ class MicWidget extends DeckWidget {
     }
 
     private void bind() {
-        tile.bind(muted ? DeckActivity.tile("Mic off", "mic_off", 0xE53935) : DeckActivity.tile("Mic on", "mic", color(0x37474F)));
+        tile.bind(muted ? DeckActivity.tile("Micro apagado", "mic_off", 0xE53935) : DeckActivity.tile("Micro activo", "mic", color(0x37474F)));
     }
 }

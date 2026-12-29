@@ -129,7 +129,7 @@ public class DeckActivity extends Activity implements DeckHost {
     /** The current page's widgets: each page can show them or not and place them differently. */
     /**
      * What the screen shows while the PC can't be reached: a black screen with one Wake PC tile (the same style as
-     * the widgets) in the middle and "PC is offline" under it.
+     * the widgets) in the middle and "PC apagado o sin conexión" under it.
      */
     private void buildOfflineView() {
         offlineView = new LinearLayout(this);
@@ -140,7 +140,7 @@ public class DeckActivity extends Activity implements DeckHost {
         offlineView.setVisibility(View.GONE);
 
         wakeTile = new ButtonView(this);
-        wakeTile.bind(tile("Wake PC", "power", 0x37474F));
+        wakeTile.bind(tile("Encender PC", "power", 0x37474F));
         wakeTile.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { wakeFromOffline(); }
         });
@@ -154,7 +154,7 @@ public class DeckActivity extends Activity implements DeckHost {
         offlineView.addView(offlineText, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView change = new TextView(this);
-        change.setText("Change PC");
+        change.setText("Cambiar PC");
         change.setTextColor(0xFF607D8B);
         change.setTextSize(13);
         change.setPadding(24, 24, 24, 24);
@@ -166,7 +166,7 @@ public class DeckActivity extends Activity implements DeckHost {
     }
 
     private void showOfflineText() {
-        offlineText.setText(wakeSent ? "PC is offline\nWake signal sent, waiting for it to start…" : "PC is offline");
+        offlineText.setText(wakeSent ? "PC sin conexión\nSeñal enviada, esperando que encienda…" : "PC apagado o sin conexión");
     }
 
     private void setOffline(boolean value) {
@@ -180,12 +180,12 @@ public class DeckActivity extends Activity implements DeckHost {
     private void wakeFromOffline() {
         Prefs.Pc pc = prefs.current();
         if (pc == null || pc.mac.length() == 0) {
-            toast("The phone doesn't know this PC's hardware address yet. Connect while the PC is on once, then it can be woken.");
+            toast("Aún no conozco la dirección física del PC. Conéctate una vez con él encendido.");
             return;
         }
         WakeOnLan.send(pc.mac, pc.broadcast, new WakeOnLan.Done() {
             @Override public void onDone(String error) {
-                if (error != null) { toast("Could not send: " + error); return; }
+                if (error != null) { toast("No se pudo enviar: " + error); return; }
                 wakeSent = true;
                 showOfflineText();
             }
@@ -265,7 +265,7 @@ public class DeckActivity extends Activity implements DeckHost {
                 @Override public void onResult(JSONObject j, String error) {
                     for (DeckWidget w : widgetViews.values()) w.onStats(j);
                     // Two misses in a row (about 4 s) mean the PC is gone; one answer brings the deck back.
-                    if (j != null || (error != null && error.startsWith("Server error"))) { failedPolls = 0; setOffline(false); }
+                    if (j != null || (error != null && error.startsWith("Error del servidor"))) { failedPolls = 0; setOffline(false); }
                     else if (++failedPolls >= 2) setOffline(true);
                 }
             });
@@ -303,12 +303,12 @@ public class DeckActivity extends Activity implements DeckHost {
         popcornOffered = true;
         String what = j.optString("title", "");
         String app = j.optString("app", "");
-        new AlertDialog.Builder(this).setTitle("Video playing")
-                .setMessage((what.length() > 0 ? what : "A video") + (app.length() > 0 ? "\n(" + app + ")" : "")
+        new AlertDialog.Builder(this).setTitle("Video en reproducción")
+                .setMessage((what.length() > 0 ? what : "Un video") + (app.length() > 0 ? "\n(" + app + ")" : "")
                         + "\n\nOpen Popcorn mode?")
-                .setPositiveButton("Popcorn mode", new DialogInterface.OnClickListener() {
+                .setPositiveButton("Modo palomitas", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) { startActivity(new Intent(DeckActivity.this, PopcornActivity.class)); }
-                }).setNegativeButton("Not now", null).show();
+                }).setNegativeButton("Ahora no", null).show();
     }
 
     static String rate(double kbps) {
@@ -359,9 +359,9 @@ public class DeckActivity extends Activity implements DeckHost {
             @Override public void onResult(JSONObject j, String error) {
                 if (j == null) {
                     if (deck == null) {
-                        boolean reachable = error != null && (error.startsWith("Server error") || error.equals("Wrong token"));
+                        boolean reachable = error != null && (error.startsWith("Error del servidor") || error.equals("Código incorrecto"));
                         if (reachable) {
-                            message.setText("Could not load the deck\n" + error + "\n\nTap Menu, then Change PC.");
+                            message.setText("No se pudo cargar la botonera\n" + error + "\n\nTap Menu, then Change PC.");
                             message.setVisibility(View.VISIBLE);
                         } else {
                             setOffline(true); // can't reach the PC at all: offer to wake it
@@ -507,26 +507,26 @@ public class DeckActivity extends Activity implements DeckHost {
     private void wakePc() {
         Prefs.Pc pc = prefs.current();
         if (pc == null || pc.mac.length() == 0) {
-            toast("The phone doesn't know this PC's hardware address yet. Open DockBuddy while the PC is on, then try again.");
+            toast("Aún no conozco la dirección física del PC. Abre DockBuddy con él encendido y reintenta.");
             return;
         }
         WakeOnLan.send(pc.mac, pc.broadcast, new WakeOnLan.Done() {
             @Override public void onDone(String error) {
-                toast(error == null ? "Wake signal sent. The PC can take a minute to start." : "Could not send: " + error);
+                toast(error == null ? "Señal enviada. El PC puede tardar un minuto." : "No se pudo enviar: " + error);
             }
         });
     }
 
     private void mainMenu() {
-        final String[] items = {"Popcorn mode", "PC monitor", "Wake PC", "Check for update (" + AppUpdater.installedName(this) + ")", "Change PC"};
+        final String[] items = {"Modo palomitas", "Monitor del PC", "Encender PC", "Buscar actualización (" + AppUpdater.installedName(this) + ")", "Cambiar PC"};
         new AlertDialog.Builder(this).setItems(items, new DialogInterface.OnClickListener() {
             @Override public void onClick(DialogInterface d, int which) {
                 String item = items[which];
-                if (item.equals("Popcorn mode")) { startActivity(new Intent(DeckActivity.this, PopcornActivity.class)); return; }
-                if (item.equals("PC monitor")) { startActivity(new Intent(DeckActivity.this, MonitorActivity.class)); return; }
-                if (item.equals("Wake PC")) { wakePc(); return; }
-                if (item.startsWith("Check for update")) { AppUpdater.check(DeckActivity.this, api, true); return; }
-                if (item.equals("Change PC")) { changePc(); return; }
+                if (item.equals("Modo palomitas")) { startActivity(new Intent(DeckActivity.this, PopcornActivity.class)); return; }
+                if (item.equals("Monitor del PC")) { startActivity(new Intent(DeckActivity.this, MonitorActivity.class)); return; }
+                if (item.equals("Encender PC")) { wakePc(); return; }
+                if (item.startsWith("Buscar actualización")) { AppUpdater.check(DeckActivity.this, api, true); return; }
+                if (item.equals("Cambiar PC")) { changePc(); return; }
             }
         }).show();
     }

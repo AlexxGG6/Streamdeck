@@ -35,7 +35,7 @@ class MixerWidget extends DeckWidget {
     private final List<App> apps = new ArrayList<App>();
     private boolean running;
     private int accent = Tile.ACCENT;
-    private String status = "Connecting…";
+    private String status = "Conectando…";
 
     MixerWidget(DeckHost host) {
         super(host);
@@ -71,7 +71,7 @@ class MixerWidget extends DeckWidget {
                         if (isBusy()) return;
                         if (error != null) {
                             // A reply with an error means the PC is there but the mixer failed; no reply means it is unreachable.
-                            status = error.startsWith("Server error") ? "Mixer problem on the PC\n" + error.replace("Server error ", "") : "PC offline";
+                            status = error.startsWith("Error del servidor") ? "Problema del mezclador en el PC\n" + error.replace("Error del servidor ", "") : "PC sin conexión";
                             apps.clear();
                             strip.invalidate();
                             return;
@@ -97,7 +97,7 @@ class MixerWidget extends DeckWidget {
             a.muted = o.optBoolean("muted");
             apps.add(a);
         }
-        status = "No app is playing audio";
+        status = "Ninguna app reproduce audio";
         strip.invalidate();
     }
 

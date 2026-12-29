@@ -24,7 +24,7 @@ import java.util.List;
  */
 final class AppUpdater {
     private static boolean autoChecked;      // the automatic check runs once per app launch
-    private static int declinedVersion = -1; // "Later" is remembered until the next launch
+    private static int declinedVersion = -1; // "Luego" is remembered until the next launch
 
     private AppUpdater() {}
 
@@ -59,14 +59,14 @@ final class AppUpdater {
             @Override public void onResult(JSONObject j, String error) {
                 if (a.isFinishing()) return;
                 if (j == null || j.optInt("versionCode") <= 0) {
-                    if (manual) toast(a, error != null && error.contains("404") ? "This PC has no app update to offer" : "Could not check for updates");
+                    if (manual) toast(a, error != null && error.contains("404") ? "Este PC no ofrece actualización" : "No se pudo buscar actualizaciones");
                     return;
                 }
                 int offered = j.optInt("versionCode");
                 if (offered > installedCode(a)) {
                     if (manual || offered != declinedVersion) offer(a, api, j);
                 } else if (manual) {
-                    toast(a, "DockBuddy is up to date (" + installedName(a) + ")");
+                    toast(a, "DockBuddy está al día (" + installedName(a) + ")");
                 }
             }
         });
@@ -74,32 +74,32 @@ final class AppUpdater {
 
     private static void offer(final Activity a, final ApiClient api, final JSONObject info) {
         final int offered = info.optInt("versionCode");
-        new AlertDialog.Builder(a).setTitle("Update available")
+        new AlertDialog.Builder(a).setTitle("Actualización disponible")
                 .setMessage("DockBuddy " + info.optString("versionName") + " is available from your PC (you have "
                         + installedName(a) + ").\n\nUpdate now?")
-                .setPositiveButton("Update", new DialogInterface.OnClickListener() {
+                .setPositiveButton("Actualizar", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) { install(a, api); }
                 })
-                .setNegativeButton("Later", new DialogInterface.OnClickListener() {
+                .setNegativeButton("Luego", new DialogInterface.OnClickListener() {
                     @Override public void onClick(DialogInterface d, int w) { declinedVersion = offered; }
                 }).show();
     }
 
     private static void install(final Activity a, ApiClient api) {
         if (Build.VERSION.SDK_INT >= 26 && !a.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(a).setTitle("Allow installing")
-                    .setMessage("Android needs your permission for DockBuddy to install its own updates. "
-                            + "Turn on \"Allow from this source\" on the next screen, come back and try again.")
-                    .setPositiveButton("Open settings", new DialogInterface.OnClickListener() {
+            new AlertDialog.Builder(a).setTitle("Permitir instalación")
+                    .setMessage("Android necesita permiso para que DockBuddy instale sus actualizaciones. "
+                            + "Activa \"Permitir desde esta fuente\", vuelve e inténtalo otra vez.")
+                    .setPositiveButton("Abrir ajustes", new DialogInterface.OnClickListener() {
                         @Override public void onClick(DialogInterface d, int w) {
                             a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName())));
                         }
-                    }).setNegativeButton("Cancel", null).show();
+                    }).setNegativeButton("Cancelar", null).show();
             return;
         }
         final File dest = apkFile(a);
         final ProgressDialog progress = new ProgressDialog(a);
-        progress.setTitle("Downloading update");
+        progress.setTitle("Descargando actualización");
         progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progress.setIndeterminate(true);
         progress.setCancelable(false);
@@ -115,7 +115,7 @@ final class AppUpdater {
 
             @Override public void onDone(String error) {
                 try { progress.dismiss(); } catch (Exception ignored) { }
-                if (error != null) { toast(a, "Download failed: " + error); return; }
+                if (error != null) { toast(a, "Falló la descarga: " + error); return; }
                 launchInstaller(a, dest);
             }
         });
@@ -134,7 +134,7 @@ final class AppUpdater {
         try {
             a.startActivity(i);
         } catch (Exception e) {
-            toast(a, "Could not start the installer: " + e.getMessage());
+            toast(a, "No se pudo abrir el instalador: " + e.getMessage());
         }
     }
 

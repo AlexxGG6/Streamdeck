@@ -33,6 +33,6 @@ class MuteWidget extends DeckWidget {
     }
 
     private void bind() {
-        tile.bind(muted ? DeckActivity.tile("Unmute", "mute", 0xE53935) : DeckActivity.tile("Mute", "volume_up", color(0x37474F)));
+        tile.bind(muted ? DeckActivity.tile("Activar sonido", "mute", 0xE53935) : DeckActivity.tile("Silenciar", "volume_up", color(0x37474F)));
     }
 }

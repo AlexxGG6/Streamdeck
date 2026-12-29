@@ -31,7 +31,7 @@ class PageWidget extends DeckWidget {
     }
 
     private void bind() {
-        String name = deck == null ? "Page" : deck.pages.get(pageIndex).name + " " + (pageIndex + 1) + "/" + deck.pages.size();
+        String name = deck == null ? "Página" : deck.pages.get(pageIndex).name + " " + (pageIndex + 1) + "/" + deck.pages.size();
         tile.bind(DeckActivity.tile(name, "pages", color(0x37474F)));
     }
 }

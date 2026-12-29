@@ -138,37 +138,72 @@ public class MascotTile extends View {
         super.onDetachedFromWindow();
     }
 
+    // Personaje anime original. Coordenadas en centésimas del botón, desde su centro.
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.Path path = new android.graphics.Path();
+    private float cx, cy, u;
+
+    private void oval(Canvas c, int color, float x, float y, float rx, float ry) {
+        paint.setColor(color);
+        arc.set(cx + (x - rx) * u, cy + (y - ry) * u, cx + (x + rx) * u, cy + (y + ry) * u);
+        c.drawOval(arc, paint);
+    }
+
+    /** Filled shape: a start point followed by groups of (control x, control y, x, y). */
+    private void shape(Canvas c, int color, float... p) {
+        path.reset();
+        path.moveTo(cx + p[0] * u, cy + p[1] * u);
+        for (int i = 2; i + 3 < p.length; i += 4)
+            path.quadTo(cx + p[i] * u, cy + p[i + 1] * u, cx + p[i + 2] * u, cy + p[i + 3] * u);
+        path.close();
+        paint.setColor(color);
+        c.drawPath(path, paint);
+    }
+
     @Override protected void onDraw(Canvas c) {
         float pad = Tile.pad(density), r = Tile.radius(density);
         rect.set(pad, pad, getWidth() - pad, getHeight() - pad);
         c.drawRoundRect(rect, r, r, bg);
-
-        float w = Math.min(rect.width(), rect.height());
-        float cx = rect.centerX(), cy = rect.centerY() - w * 0.07f;
-        float eyeR = w * 0.18f, eyeDx = w * 0.22f;
-        line.setStrokeWidth(Math.max(1.5f * density, w * 0.06f));
+        u = Math.min(rect.width(), rect.height()) / 100f;
+        cx = rect.centerX();
+        cy = rect.centerY();
         long now = SystemClock.uptimeMillis();
         boolean cheering = now < cheerUntil, winking = now < winkUntil;
+        int hair = 0xFF22D3EE, shade = 0xFF0E7490, skin = 0xFFFFE0CC, ink = 0xFF1E1B4B;
 
+        shape(c, shade, -36, 24, -46, -44, 0, -45, 46, -44, 36, 24, 0, 40, -36, 24);
+        oval(c, skin, 0, 5, 30, 31);
+        // flequillo en puntas
+        shape(c, hair, -33, 6, -42, -42, 0, -43, 42, -42, 33, 6, 27, -8, 21, -10,
+                15, -6, 12, -2, 7, -14, 2, -18, -5, -4, -10, -2, -11, -12, -16, -17, -24, -4, -33, 6);
+        // auriculares
+        oval(c, 0xFFE879F9, -34, 6, 6, 11);
+        oval(c, 0xFFE879F9, 34, 6, 6, 11);
+
+        line.setColor(ink);
+        line.setStrokeWidth(3 * u);
         for (int side = -1; side <= 1; side += 2) {
-            float ex = cx + side * eyeDx;
-            if (cheering) {
-                arc.set(ex - eyeR, cy - eyeR * 0.2f, ex + eyeR, cy + eyeR * 1.6f);
-                c.drawArc(arc, 200, 140, false, line);   // happy "^" squint
-            } else if (blinking || (winking && side == 1)) {
-                c.drawLine(ex - eyeR, cy, ex + eyeR, cy, line);
+            float x = side * 13;
+            if (cheering || blinking || (winking && side == 1)) {
+                arc.set(cx + (x - 8) * u, cy + 4 * u, cx + (x + 8) * u, cy + 16 * u);
+                c.drawArc(arc, cheering ? 200 : 20, 140, false, line);
             } else {
-                c.drawCircle(ex, cy, eyeR, white);
-                float pr = eyeR * 0.52f;
-                float px = ex + lookX * (eyeR - pr) * 0.95f, py = cy + lookY * (eyeR - pr) * 0.95f;
-                c.drawCircle(px, py, pr, dark);
-                c.drawCircle(px - pr * 0.3f, py - pr * 0.3f, pr * 0.28f, white);
+                float px = x + lookX * 2.5f, py = 9 + lookY * 2.5f;
+                oval(c, 0xFFFFFFFF, x, 8, 8.5f, 11);
+                oval(c, 0xFF7C3AED, px, py, 6, 8.5f);
+                oval(c, ink, px, py + 1, 3, 4.5f);
+                oval(c, 0xFFFFFFFF, px - 2, py - 3.5f, 2.2f, 2.8f);
+                arc.set(cx + (x - 9) * u, cy - 4 * u, cx + (x + 9) * u, cy + 14 * u);
+                c.drawArc(arc, 210, 120, false, line);
             }
         }
-
-        float mx = cx + lookX * w * 0.04f;
-        float mouthW = cheering || winking ? w * 0.22f : w * 0.16f;
-        arc.set(mx - mouthW, cy + w * 0.12f, mx + mouthW, cy + w * 0.34f);
-        c.drawArc(arc, 20, 140, false, line);
+        oval(c, 0x66FB7185, -20, 21, 6, 3);
+        oval(c, 0x66FB7185, 20, 21, 6, 3);
+        if (cheering) oval(c, 0xFFBE123C, 0, 26, 5, 5);
+        else {
+            line.setStrokeWidth(2 * u);
+            arc.set(cx - 5 * u, cy + 20 * u, cx + 5 * u, cy + 27 * u);
+            c.drawArc(arc, 20, 140, false, line);
+        }
     }
 }

@@ -81,7 +81,7 @@ public class PopcornActivity extends Activity {
         root.addView(buildProgressRow(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(buildBottomRow(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(root);
-        showNothing("Connecting…", "");
+        showNothing("Conectando…", "");
     }
 
     private int dp(int v) { return Ui.dp(this, v); }
@@ -178,9 +178,9 @@ public class PopcornActivity extends Activity {
         gp.weight = 1;
         row.addView(spacer, gp);
 
-        previousButton = button("prev", "Previous", new Runnable() { @Override public void run() { media("prev"); } });
-        nextButton = button("next", "Next", new Runnable() { @Override public void run() { media("next"); } });
-        fullscreenButton = button("fullscreen", "Fullscreen", new Runnable() { @Override public void run() { action("keys", "f"); } });
+        previousButton = button("prev", "Anterior", new Runnable() { @Override public void run() { media("prev"); } });
+        nextButton = button("next", "Siguiente", new Runnable() { @Override public void run() { media("next"); } });
+        fullscreenButton = button("fullscreen", "Pantalla completa", new Runnable() { @Override public void run() { action("keys", "f"); } });
         for (IconButton b : new IconButton[]{previousButton, nextButton, fullscreenButton}) {
             row.addView(b, new LinearLayout.LayoutParams(dp(76), dp(52)));
         }
@@ -271,9 +271,9 @@ public class PopcornActivity extends Activity {
     }
 
     private void showNowPlaying(JSONObject j) {
-        if (j == null) { showNothing("Can't reach the PC", "Check the connection"); return; }
+        if (j == null) { showNothing("No se puede conectar al PC", "Revisa la conexión"); return; }
         String status = j.optString("status", "none");
-        if (status.equals("none")) { showNothing("Nothing playing", "Start a video on your PC"); return; }
+        if (status.equals("none")) { showNothing("Nada reproduciéndose", "Inicia un video en el PC"); return; }
 
         boolean polledPlaying = status.equals("playing");
         if (SystemClock.uptimeMillis() < optimisticUntil && polledPlaying != playing) {
@@ -304,10 +304,10 @@ public class PopcornActivity extends Activity {
         }
     }
 
-    /** The play/pause icon and the "Paused" note under the title, from the current state. */
+    /** The play/pause icon and the "En pausa" note under the title, from the current state. */
     private void renderPlayState() {
         playButton.setIcon(playing ? "pause" : "play");
-        subtitle.setText(appName.length() > 0 ? appName + (playing ? "" : "  -  Paused") : (playing ? "" : "Paused"));
+        subtitle.setText(appName.length() > 0 ? appName + (playing ? "" : "  -  Paused") : (playing ? "" : "En pausa"));
     }
 
     /**

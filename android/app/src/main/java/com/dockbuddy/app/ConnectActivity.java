@@ -52,7 +52,7 @@ public class ConnectActivity extends Activity {
         root.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         left.addView(Ui.text(this, "DockBuddy", 26));
-        left.addView(Ui.text(this, "Run DockBuddy.Server.exe on the PC. It prints its address and token.", 14));
+        left.addView(Ui.text(this, "Abre DockBuddy.Server.exe en el PC: muestra su dirección y código.", 14));
 
         saved = new LinearLayout(this);
         saved.setOrientation(LinearLayout.VERTICAL);
@@ -60,7 +60,7 @@ public class ConnectActivity extends Activity {
         showSaved();
 
         scanBtn = new Button(this);
-        scanBtn.setText("Find PCs on this network");
+        scanBtn.setText("Buscar PC en esta red");
         scanBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { scan(); }
         });
@@ -72,17 +72,17 @@ public class ConnectActivity extends Activity {
         status = Ui.text(this, "", 14);
         left.addView(status);
 
-        right.addView(Ui.text(this, "Or enter manually", 16));
-        hostEdit = edit("PC address, e.g. 192.168.1.20", prefs.host());
-        portEdit = edit("Port", String.valueOf(prefs.port()));
+        right.addView(Ui.text(this, "O escribe los datos", 16));
+        hostEdit = edit("Dirección del PC, ej. 192.168.1.20", prefs.host());
+        portEdit = edit("Puerto", String.valueOf(prefs.port()));
         portEdit.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        tokenEdit = edit("Token", prefs.token());
+        tokenEdit = edit("Código", prefs.token());
         right.addView(hostEdit, Ui.matchWrap());
         right.addView(portEdit, Ui.matchWrap());
         right.addView(tokenEdit, Ui.matchWrap());
 
         Button connect = new Button(this);
-        connect.setText("Connect");
+        connect.setText("Conectar");
         connect.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { connect(); }
         });
@@ -95,7 +95,7 @@ public class ConnectActivity extends Activity {
         saved.removeAllViews();
         final List<Prefs.Pc> pcs = prefs.pcs();
         if (pcs.isEmpty()) return;
-        saved.addView(Ui.text(this, "Paired PCs (tap to connect, hold to wake or forget)", 14));
+        saved.addView(Ui.text(this, "PC vinculados (toca para conectar, mantén para más)", 14));
         for (final Prefs.Pc pc : pcs) {
             Button btn = new Button(this);
             btn.setText((prefs.isCurrent(pc) ? "\u2713 " : "") + pc.label() + "\n" + pc.host + ":" + pc.port);
@@ -111,7 +111,7 @@ public class ConnectActivity extends Activity {
 
     /** Press and hold on a paired PC: wake it, or forget it. */
     private void pcMenu(final Prefs.Pc pc) {
-        final String[] items = {"Wake up", "Forget"};
+        final String[] items = {"Encender", "Olvidar"};
         new android.app.AlertDialog.Builder(this).setTitle(pc.label())
                 .setItems(items, new android.content.DialogInterface.OnClickListener() {
                     @Override public void onClick(android.content.DialogInterface d, int which) {
@@ -123,26 +123,26 @@ public class ConnectActivity extends Activity {
 
     private void wake(Prefs.Pc pc) {
         if (pc.mac.length() == 0) {
-            Toast.makeText(this, "Connect to this PC once while it is on so the phone can learn how to wake it", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Conéctate una vez con el PC encendido para poder encenderlo después", Toast.LENGTH_LONG).show();
             return;
         }
         final String label = pc.label();
         WakeOnLan.send(pc.mac, pc.broadcast, new WakeOnLan.Done() {
             @Override public void onDone(String error) {
-                status.setText(error == null ? "Wake signal sent to " + label + ". It can take a minute to start." : "Could not send: " + error);
+                status.setText(error == null ? "Señal de encendido enviada a " + label + ". It can take a minute to start." : "No se pudo enviar: " + error);
             }
         });
     }
 
     private void confirmForget(final Prefs.Pc pc) {
-        new android.app.AlertDialog.Builder(this).setTitle("Forget " + pc.label() + "?")
-                .setMessage("This phone will no longer remember its address and token.")
-                .setPositiveButton("Forget", new android.content.DialogInterface.OnClickListener() {
+        new android.app.AlertDialog.Builder(this).setTitle("Olvidar " + pc.label() + "?")
+                .setMessage("El móvil olvidará su dirección y código.")
+                .setPositiveButton("Olvidar", new android.content.DialogInterface.OnClickListener() {
                     @Override public void onClick(android.content.DialogInterface d, int w) {
                         prefs.forget(pc);
                         showSaved();
                     }
-                }).setNegativeButton("Cancel", null).show();
+                }).setNegativeButton("Cancelar", null).show();
     }
 
     private EditText edit(String hint, String value) {
@@ -155,12 +155,12 @@ public class ConnectActivity extends Activity {
 
     private void scan() {
         scanBtn.setEnabled(false);
-        status.setText("Searching…");
+        status.setText("Buscando…");
         found.removeAllViews();
         Discovery.scan(this, new Discovery.Listener() {
             @Override public void onDone(List<Discovery.Server> servers) {
                 scanBtn.setEnabled(true);
-                status.setText(servers.isEmpty() ? "No PC found. Enter its address manually." : "Tap a PC, then enter the token.");
+                status.setText(servers.isEmpty() ? "No se encontró ningún PC. Escribe la dirección." : "Toca un PC y escribe el código.");
                 for (final Discovery.Server s : servers) {
                     Button btn = new Button(ConnectActivity.this);
                     btn.setText(s.toString());
@@ -183,7 +183,7 @@ public class ConnectActivity extends Activity {
         int port;
         try { port = Integer.parseInt(portEdit.getText().toString().trim()); } catch (NumberFormatException e) { port = 8765; }
         if (host.length() == 0 || token.length() == 0) {
-            Toast.makeText(this, "Enter the address and token", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Escribe la dirección y el código", Toast.LENGTH_SHORT).show();
             return;
         }
         connectTo("", host, port, token);
@@ -191,12 +191,12 @@ public class ConnectActivity extends Activity {
 
     /** Checks the PC answers with this token, then remembers it as paired and opens the deck. */
     private void connectTo(final String name, final String host, final int port, final String token) {
-        status.setText("Connecting to " + host + "…");
+        status.setText("Conectando a " + host + "…");
         final ApiClient api = new ApiClient(host, port, token);
         api.get("/api/deck", new ApiClient.Callback() {
             @Override public void onResult(JSONObject json, String error) {
                 if (error != null) {
-                    status.setText("Could not connect: " + error);
+                    status.setText("No se pudo conectar: " + error);
                     return;
                 }
                 // The PC's name (no token needed) labels it in the paired list.
