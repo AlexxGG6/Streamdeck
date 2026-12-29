@@ -23,6 +23,9 @@ public final class WidgetRegistry {
         register("page", new Factory() { @Override public DeckWidget create(DeckHost h) { return new PageWidget(h); } });
         register("mic", new Factory() { @Override public DeckWidget create(DeckHost h) { return new MicWidget(h); } });
         register("mixer", new Factory() { @Override public DeckWidget create(DeckHost h) { return new MixerWidget(h); } });
+        for (int i = 1; i <= 6; i++) {
+            register("output" + i, new Factory() { @Override public DeckWidget create(DeckHost h) { return new OutputWidget(h); } });
+        }
         register("media", new Factory() { @Override public DeckWidget create(DeckHost h) { return new MediaWidget(h); } });
         register("clock", new Factory() { @Override public DeckWidget create(DeckHost h) { return new ClockWidget(h); } });
     }
